@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!55!black,citecolor=teal!55!black,
+            urlcolor=teal!55!black]{hyperref}
+\hypersetup{pdftitle={First passage and overshoot of renewal shot noise with two-stage pulses},pdfauthor={}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newtheorem{theorem}{Theorem}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{center}
+{\LARGE\bfseries First passage and overshoot of renewal shot noise\\[2pt]
+with two-stage pulses\par}
+\vspace{7pt}
+{\small Working manuscript \enspace$\cdot$\enspace 4 December 2026}
+\end{center}
+
+\begin{abstract}
+A signal decays exponentially and receives independent Erlang-2 pulses
+at renewal epochs. For every positive threshold we obtain the joint
+transform of the physical crossing time, the triggering pulse number and
+the overshoot. Two scalar power series suffice. Their coefficients use
+only the interarrival Laplace transform on a shifted arithmetic grid.
+A positive expansion gives the exact mean without numerical differentiation.
+The overshoot is a threshold-dependent mixture of one and two exponential
+stages. When the short-gap exponent is \(\kappa\), its approach to an
+exponential law and the correction to the Arrhenius-scale mean both change
+at \(\kappa=2\). A family of non-Poisson clocks admits an explicit
+confluent hypergeometric solution.
+\end{abstract}
+
+\section{A clock that determines both the signal and the time}
+Let \(W_1,W_2,\ldots\) be independent copies of \(W\), with
+\(0<W<\infty\) almost surely, and let \(S_n=\sum_{j=1}^n W_j\).
+The signal starts empty at time zero and receives its first pulse at \(S_1\).
+Every pulse adds two independent exponential amplitudes of rate
+\(\lambda>0\) at the \emph{same} instant. All amplitudes are independent
+of the renewal clock. Between pulses the signal decays at rate
+\(\gamma>0\). For a physical threshold \(b>0\) set \(x=\lambda b\).
+In units of \(1/\lambda\) the post-arrival signal and the observables are
+\begin{align}
+ Y_0&=0,\qquad Y_n=e^{-\gamma W_n}Y_{n-1}+E_{n,1}+E_{n,2},
+       \qquad E_{n,j}\sim\Exp(1),                              \label{eq:model}\\
+ K&=\inf\{n\geq1:Y_n\geq x\},\qquad T=S_K,\qquad O=Y_K-x.     \label{eq:obs}
+\end{align}
+The time \(T\) is in physical units and the physical overshoot is
+\(O/\lambda\). A single pulse exceeds \(x\) with probability
+\(e^{-x}(1+x)>0\), so \(K\) is bounded stochastically by a geometric
+variable. No moment of \(W\) is needed for the transform. Its inputs
+are \(x,\gamma\) and \(w(t)=\EE e^{-tW}\).
+
+First-step equations for shot noise go back to Masoliver \cite{masoliver}.
+Perry, Stadje and Zacks studied first exit for Poisson input \cite{perry}.
+Erlang amplitudes permit differential reductions of Poisson shot-noise
+equations \cite{hongler}. Christensen obtained joint threshold and
+overshoot laws for phase-type innovations with a fixed autoregressive
+coefficient \cite{christensen}. In \eqref{eq:model} the coefficient is
+random and carries information about elapsed time. For single exponential
+amplitudes, Br\'emont studied high thresholds \cite{bremont} and Wang and
+Zhang gave a finite-threshold physical-time transform \cite[App.~F]{wang}.
+Here one extra amplitude stage removes the memorylessness of an entire
+pulse. Its effect on both first passage and the excess is calculable.
+
+For example, let \(\gamma=1\), \(x=5\) and \(\EE W=1\). A fixed gap of
+one gives \(\EE T=11.55897\). Giving the gap equal chances to be
+\(1/4\) or \(7/4\) reduces the mean to \(7.41475\) with the same
+mean input per unit time. The short gaps permit appreciable residual
+signal to survive until the next pulse.
+
+\newpage
+\section{Exact finite-threshold transform}
+For \(s,u\geq0\) and \(0<z\leq1\) write
+\(c_n=z\,w(s+n\gamma)\) and \(\alpha=1/(1+u)\).
+Generate two sequences from the same recurrence,
+\begin{equation}
+ A_{n+2}=2A_{n+1}-(1-c_n)A_n,\qquad
+ (U_0,U_1)=(1,1),\quad(V_0,V_1)=(0,1).                     \label{eq:rec}
+\end{equation}
+Use \(A(y)=\sum_{n\geq0}A_n y^n/n!\) for either sequence. Primes denote
+differentiation with respect to \(y\).
+
+\begin{theorem}\label{th:joint}
+For every gap law in section 1 and \(x>0\), the joint transform is
+\begin{equation}
+ \boxed{\displaystyle
+ \EE[e^{-sT}z^K e^{-uO}]
+ =c_0\,\frac{\alpha V(x)+\alpha^2[V'(x)-V(x)]}
+                 {U(x)V'(x)-U'(x)V(x)} .}                  \label{eq:transform}
+\end{equation}
+In particular the physical-time Laplace transform is obtained with
+\(z=1,u=0\). The two series are entire, and the real denominator is
+strictly positive.
+\end{theorem}
+
+\begin{proof}
+Let \(f(y)\) be the transform starting just after a renewal with signal
+\(y<x\). Extend \(f(y)=e^{-u(y-x)}\) for \(y\geq x\).
+If \(Jf(y)=\int_0^\infty e^{-v}f(y+v)\dd v\), put \(H=J^2f\).
+One complete pulse has exactly this two-stage integration kernel.
+Conditioning on the first waiting time gives
+\begin{equation}
+ f(y)=z\EE[e^{-sW}H(e^{-\gamma W}y)],\qquad 0\leq y<x.
+                                                              \label{eq:step}
+\end{equation}
+On bounded functions below threshold the continuation part has norm at
+most \(c_0[1-e^{-x}(1+x)]<1\). Thus the physical solution is unique,
+including at \(s=0,z=1\).
+
+Since \((1-\partial_y)Jf=f\), the unknown \(H\) obeys
+\begin{equation}
+ (1-\partial_y)^2H(y)=z\EE[e^{-sW}H(e^{-\gamma W}y)],\qquad
+ H(x)=\alpha^2,\qquad H'(x)=\alpha^2-\alpha.                \label{eq:ode}
+\end{equation}
+The boundary values follow by starting the exponential integrations at
+the threshold. On an exponential generating series the right-hand side
+multiplies coefficient \(n\) by \(c_n\), giving \eqref{eq:rec}.
+In the variables \(A_n,D_n=A_{n+1}-A_n\) the update is
+\((A_{n+1},D_{n+1})=(A_n+D_n,D_n+c_nA_n)\).
+The coefficient norms grow by a factor at most two per step, so
+termwise substitution is justified on every bounded interval.
+
+Choose the linear combination of \(U,V\) satisfying the two boundary
+values in \eqref{eq:ode}. For this candidate define \(f\) by
+\eqref{eq:step} below the threshold and by its prescribed extension above.
+The functions \(H\) and \(J^2f\) solve the same inhomogeneous local
+equation \((1-\partial_y)^2H=f\) with identical boundary data. They
+coincide, so the candidate solves the original problem. If the boundary
+matrix were singular, a nonzero linear combination would satisfy zero
+terminal data. The same argument and the contraction with zero boundary
+payoff would force that combination to vanish, contradicting its initial
+data. Solving the two equations gives \eqref{eq:transform} since
+\(f(0)=c_0H(0)\). Section 3 shows positivity directly.
+\end{proof}
+
+\newpage
+\section{A positive series for the mean and time transform}
+Let \(V_{n,j}\) denote the solution of \eqref{eq:rec} started at
+indices \(n,n+1\) with values \(0,1\), evaluated at \(j\).
+Define \(\Pi_n=\prod_{k=1}^{n-1}(1-c_k)\) for \(n\geq1\), with empty
+product one, and
+\begin{equation}
+ G(x)=\sum_{1\leq n<j}(j-n)\Pi_n V_{n,j}
+             \frac{x^{n+j-1}}{n!\,j!},\qquad R(x)=G(x)/V'(x).
+                                                               \label{eq:positive}
+\end{equation}
+The \(s,z\) dependence is understood. Expanding \(UV'-U'V\) and pairing
+two distinct indices produces \((j-n)(U_nV_j-U_jV_n)\).
+The summands with \(n=0\) give \(V'\). The adjacent minor
+\(U_nV_{n+1}-U_{n+1}V_n=\prod_{k=0}^{n-1}(1-c_k)\), by the update
+determinant. For \(j>n\) the minor equals the adjacent minor times
+\(V_{n,j}\), by the same linear recursion. Consequently
+\begin{equation}
+ UV'-U'V=V'+(1-c_0)G,\qquad
+ \EE[e^{-sT}z^K]=\frac{c_0}{1+(1-c_0)R(x)}.                \label{eq:time}
+\end{equation}
+All terms in these last sums are nonnegative. In particular \(V'\geq1\).
+The update gives \(V_{n,j}\leq2^{j-n}\). Truncating \eqref{eq:positive}
+at \(j=M\) leaves absolute error bounded by
+\(2e^{5x/2}\PP\{\Pois(2x)\geq M\}\), by using \(j-n\leq j\) and
+summing over \(n\). The analogous tail bound for \(V'\) is
+\(2e^{2x}\PP\{\Pois(2x)\geq M\}\). This is an exact-arithmetic
+truncation bound. The implementation evaluates positive terms in log space.
+
+Use subscript \(*\) for \(s=0,z=1\). Taking \(z\uparrow1\) at \(s=0\)
+in \((1-\EE z^K)/(1-z)\), and using uniform convergence of the series,
+gives the exact means
+\begin{equation}
+ \EE K=1+R_*(x),\qquad
+ \EE T=(\EE W)\,[1+R_*(x)].                                \label{eq:mean}
+\end{equation}
+The second equality also follows by summing \(\EE[W_i{\bf1}_{K\geq i}]\),
+since the event depends only on the preceding arrivals. For infinite mean gaps
+\(\EE T=\infty\), although \(T\) is almost surely finite. More precisely
+\((1-\EE e^{-sT})/(1-w(s))\to\EE K\) as \(s\downarrow0\), by
+\eqref{eq:time}. For a regularly varying gap survival of index
+\(-\nu\), \(0<\nu<1\), applying the monotone Laplace Tauberian theorem
+to the two survival functions gives
+\(\PP(T>t)\sim(\EE K)\PP(W>t)\).
+
+The full time law retains the dependence on the clock. Under the
+exponentially tilted gap law \(\dd P_s(t)=e^{-st}\dd P_W(t)/w(s)\),
+let \(K_s\) be the crossing count. Summing over all possible triggering
+indices gives \(\EE e^{-sT}=\EE_s[w(s)^{K_s}]\).
+The tilted gaps are stochastically shorter. Coupling their quantiles and
+using the same positive pulses gives \(K_s\leq K\) pathwise. Hence
+\begin{equation}
+ \EE e^{-sT}\ \geq\ \EE[w(s)^K].                           \label{eq:decouple}
+\end{equation}
+The right-hand side is the transform from replacing the count by an
+independent copy while keeping its marginal distribution. At fixed gap
+length equality follows from \(T=W_1K\).
+
+\newpage
+\section{Overshoot and the exponent of short waiting times}
+Dividing \eqref{eq:transform} by \eqref{eq:time} gives a mixture of
+\(\alpha\) and \(\alpha^2\). At \(s=0,z=1\), set
+\(\pi_x=(V_*'-V_*)/V_*'\) at \(x\). Then
+\begin{equation}
+ \PP(O>y)=e^{-y}(1+\pi_x y),\quad y\geq0,\qquad
+ \EE O=1+\pi_x.                                            \label{eq:excess}
+\end{equation}
+If the first component of a pulse already crosses the threshold, its
+memoryless residual and the second component remain. This gives the
+Erlang-2 weight \(\pi_x\). Crossing on the second component leaves one
+exponential residual. Their sum in \eqref{eq:excess} is observable
+without resolving the internal stages.
+
+\begin{theorem}\label{th:overshoot}
+For every strictly positive gap law, \(\pi_x\to0\) as \(x\to\infty\).
+Suppose \(w_n=w(n\gamma)\sim C n^{-\kappa}\), \(C,\kappa>0\), and set
+\(a_C=(1+\sqrt{1+4C})/2\). Then
+\begin{equation}
+ \pi_x\sim
+ \begin{cases}
+ \sqrt C\,x^{-\kappa/2},&0<\kappa<2,\\
+ a_C/x,&\kappa=2,\\
+ 1/x,&\kappa>2 .
+ \end{cases}                                               \label{eq:overscaling}
+\end{equation}
+For example \(\PP(W\le t)\sim A t^\kappa\) at zero gives
+\(C=A\Gamma(1+\kappa)\gamma^{-\kappa}\).
+\end{theorem}
+
+\begin{proof}
+In this and the next section use the undiscounted coefficients of \(V\).
+Let \(d_n=V_{n+1}-V_n\) and \(r_n=d_n/V_n\) for \(n\geq1\).
+\eqref{eq:rec} gives \(r_1=1\) and
+\[
+ r_{n+1}=\frac{r_n+w_n}{1+r_n}.
+\]
+This map is increasing and fixes \(\sqrt{w_n}\). Since \(w_n\downarrow0\),
+induction gives \(r_n\geq\sqrt{w_n}\) and \(r_n\downarrow0\) (a positive
+limit cannot solve the limiting recursion). Comparison with \(w_n=0\)
+gives \(r_n\geq1/n\).
+
+For \(\kappa<2\), take \(m=\lfloor(1-\epsilon)n\rfloor\) and bound
+the updates from \(m\) onward by freezing the forcing at \(w_m\).
+For \(t=\sqrt{w_m}\) one frozen step multiplies \((r-t)/(r+t)\) by
+\((1-t)/(1+t)\). Since \((n-m)t\to\infty\), the resulting upper bound
+is \(t(1+o(1))\). The lower bound \(\sqrt{w_n}\) and then
+\(\epsilon\downarrow0\) give \(r_n\sim\sqrt C n^{-\kappa/2}\).
+For \(\kappa\geq2\), put \(v_n=nr_n\geq1\). Its increment is
+\[
+ v_{n+1}-v_n=\frac{v_n-v_n^2+n(n+1)w_n}{n+v_n}.
+\]
+The forcing tends to \(C\) at criticality and to zero above it. A
+constant above both the initial value and the positive root of the
+drift with maximal forcing bounds \(v_n\), by monotonicity of the
+update. Bands around the limiting positive root are eventually
+invariant on \(v\geq1\). Outside each band the drift has fixed sign
+and magnitude at least a constant times \(1/n\), forcing entry.
+Thus \(v_n\to a_C\) or \(1\), respectively.
+
+Finally \(V_{n+1}/V_n=1+r_n\), so \(n\leq V_n=e^{o(n)}\).
+Poisson weights of mean \(x\) tilted by \(V_n\) concentrate at
+\(n/x=1\) with exponentially small mass outside any fixed relative
+window (apply a Poisson Chernoff bound and \(V_n\le C_\epsilon e^{\epsilon n}\)).
+The ratio \((V'-V)/V\) is the tilted average of \(r_n\), plus \(1/V(x)\)
+from \(d_0\). This gives both the general limit and \eqref{eq:overscaling}.
+\end{proof}
+
+The mean pulse amplitude in these units is two. The limiting mean
+excess is one, and the total variation distance of the excess from
+\(\Exp(1)\) is exactly \(\pi_x/e\), obtained by integrating the
+positive part of the density difference on \(y>1\).
+The scale change occurs when the short-gap term \(w_n\) and the
+unforced value \(r_n^2=1/n^2\) become comparable.
+
+\newpage
+\section{The high-threshold mean}
+\begin{theorem}\label{th:large}
+Under the power-law assumption in Theorem~\ref{th:overshoot},
+\begin{align}
+ \log\EE K&=x-\frac{\sqrt C}{1-\kappa/2}x^{1-\kappa/2}
+                  +o(x^{1-\kappa/2}), &&0<\kappa<2,          \label{eq:sub}\\
+ \log\EE K&=x-a_C\log x+o(\log x), &&\kappa=2,             \label{eq:crit}\\
+ \EE K&\sim(P_\infty/d_\infty)\,e^x/x, &&\kappa>2,         \label{eq:sup}
+\end{align}
+where \(P_\infty=\prod_{k\geq1}(1-w_k)\) and \(d_\infty=\lim d_n\).
+Formula \eqref{eq:sup} also holds when \(\sum n w_n<\infty\).
+For \(\kappa>1\) a useful relative equivalent throughout the three
+regimes is \(\EE K\sim P_\infty e^x/V_{\lfloor x\rfloor+1}\).
+Multiplication by the mean gap gives the mean physical time when finite.
+\end{theorem}
+
+\begin{proof}
+Let \(I,J\) be independent Poisson variables of mean \(x\), \(D=J-I\)
+and \(m=\lfloor x\rfloor\). Factoring out the Poisson weights from
+\eqref{eq:positive} gives
+\begin{equation}
+ V'(x)=e^x\EE V_{J+1},\qquad
+ G(x)=\frac{e^{2x}}{x}\EE[{\bf1}_{1\le I<J}D\,\Pi_I V_{I,J}].
+                                                              \label{eq:poisson}
+\end{equation}
+For \(i\geq1,k\geq1\), comparison of the nonnegative updates with zero
+and with constant forcing \(w_i\) gives
+\(k\le V_{i,i+k}\le k e^{k\sqrt{w_i}}\). For constant forcing the
+solution is \([(1+r)^k-(1-r)^k]/(2r)\), \(r=\sqrt{w_i}\).
+One also has \(V_{i,j}\le V_j\), from the initial data at \(i\).
+
+The contribution of \(I<x/2\) to \(e^{-2x}G\) is exponentially small,
+by independence, a Poisson lower-tail bound, and \(V_j=e^{o(j)}\).
+For \(I\ge x/2\) set \(r=\sqrt{w_{\lfloor x/2\rfloor}}\). The upper
+bound on the remainder is \(\EE[D^2e^{rD}]/x\), equal to
+\((2\cosh r+4x\sinh^2 r)e^{2x(\cosh r-1)}\).
+For the lower bound restrict to \(x/2\le I\le2x\), \(D>0\) and use
+\(D V_{I,J}\geq D^2\), \(\Pi_I\geq\Pi_{\lceil2x\rceil}\).
+Here \(\EE[D_+^2]=x\), and excluding the two Poisson tails costs \(o(x)\)
+by Cauchy--Schwarz and \(\EE D^4=2x+12x^2\).
+It follows that
+\[
+ \log G=2x+O\!\left(1+\sum_{k\le 2x}w_k+xw_{\lfloor x/2\rfloor}\right).
+\]
+If \(\kappa>1\), \(xr^2\to0\) and the two bounds sharpen to
+\(e^{-2x}G\to P_\infty\). Indeed on \(I\ge x/2\) the products converge
+uniformly to \(P_\infty\), and replacing \(e^{rD_+}\) by one in the
+upper bound there costs \(o(1)\) by the fourth-moment bound and
+\(\EE[(e^{rD}-1)^2]\to0\).
+
+For \(J>m\), \(V_{J+1}/V_{m+1}\le e^{r_{m+1}(J-m)}\).
+For \(J\le m\) the ratio is at most one. A Poisson exponential moment and
+\(\PP(J\ge m)\) bounded away from zero give
+\(\log\EE V_{J+1}=\log V_{m+1}+O(1+xr_m^2)\).
+When \(\kappa>1\) the ratio of the expectation to \(V_{m+1}\) tends to
+one. On any fixed number of Poisson standard deviations the ratio tends
+uniformly to one, and the positive-tail exponential bound is uniformly
+integrable since \(xr_m^2\to0\).
+Summing \(\log(1+r_n)\) with the estimates of section 4 now gives
+\eqref{eq:sub} and \eqref{eq:crit} from \eqref{eq:mean}.
+If \(\sum n w_n<\infty\), then \(V_n\le nd_n\) and
+\(d_{n+1}\le(1+n w_n)d_n\), so \(1\le d_n\uparrow d_\infty<\infty\)
+and \(V_n\sim nd_\infty\). Monotonicity of \(w_n\) gives
+\(n^2w_n\to0\) also in this case, yielding \eqref{eq:sup}.
+\end{proof}
+
+An isolated pulse would give mean count \(e^x/(1+x)\). Even in
+\eqref{eq:sup}, memory of earlier pulses changes its leading prefactor.
+Equation \eqref{eq:sub} gives a larger reduction, already at the level
+of the logarithm of the mean.
+
+\newpage
+\section{A non-Poisson clock with a closed solution}
+Take the waiting time to be the sum of two independent exponentials
+of rates \(p\gamma\) and \((p+1)\gamma\), \(p>0\). Its mean is
+\((1/p+1/(p+1))/\gamma\). The contraction \(e^{-\gamma W}\)
+has a \(\operatorname{Beta}(p,2)\) law. This gives an embedded
+beta--gamma autoregression \cite{bgar}. Write \(d=p+s/\gamma\) and
+\(\lambda_\pm=(1\pm\sqrt{1+4zp(p+1)})/2\). The inputs to
+\eqref{eq:rec} and two normalized entire solutions are
+\begin{equation}
+ c_n=\frac{zp(p+1)}{(n+d)(n+d+1)},\qquad
+ M_\pm(y)={}_1F_1(d+\lambda_\pm;d;y).                        \label{eq:beta}
+\end{equation}
+Indeed, the coefficient \(b_n=(d+\lambda_\pm)_n/(d)_n\) has second
+difference \(b_n\lambda_\pm(\lambda_\pm-1)/[(n+d)(n+d+1)]\).
+Both functions equal one at zero and their slopes there differ. Solving
+the boundary conditions in this basis gives the closed joint transform
+\begin{equation}
+ c_0\,
+ \frac{\alpha^2(M_+'-M_-')+(\alpha-\alpha^2)(M_+-M_-)}
+      {M_- M_+'-M_+ M_-'},                                  \label{eq:kummer}
+\end{equation}
+with functions evaluated at \(x\). In particular \eqref{eq:kummer}
+resolves the entire physical-time law for every member of this family.
+
+At \(s=0,z=1\), \(M_-=1\) and
+\(V=p(M_+-1)/(2p+1)\). Thus
+\(V_n\sim[\Gamma(p+1)/\Gamma(2p+2)]n^{p+1}\).
+In \(P_\infty\) the factors reduce to
+\(k(k+2p+1)/[(k+p)(k+p+1)]\), yielding
+\(P_\infty=\Gamma(p+1)\Gamma(p+2)/\Gamma(2p+2)\). The relative
+equivalent in Theorem~\ref{th:large} gives
+\begin{equation}
+ \EE K\sim\Gamma(p+2)\,\frac{e^x}{x^{p+1}}.                 \label{eq:betamean}
+\end{equation}
+There is a stationary check on this amplitude. If \(Y\) has a
+\(\operatorname{Gamma}(p+2,1)\) law, its independent beta-discounted
+part has a \(\operatorname{Gamma}(p,1)\) law. Adding the new two-stage
+pulse restores the original marginal. The leading mean count in
+\eqref{eq:betamean} is the reciprocal of the leading stationary tail.
+Stationary tails of such discounted sums have their own theory
+\cite{perpetuity}. Our first passage starts from an empty signal.
+
+For \(p=1\), the finite-threshold overshoot and mean simplify further.
+Define \(H_0(x)=\int_0^x(e^t-1)\dd t/t\). Then
+\begin{equation}
+ \pi_x=\frac{2x+4+2e^{-x}}{x^2+6x+6},\qquad
+ \EE K=1+\frac23\left[H_0(x)-(1-\pi_x)\frac{e^x-1}{x}\right].
+                                                               \label{eq:simple}
+\end{equation}
+To see this directly, \(V_n=(n+1)(n+2)/6\) for \(n\ge1\).
+For the mean-count equation the continuation function has zero terminal
+value and slope, and the right-hand side of \eqref{eq:ode} gains a
+constant one. A particular series has \(P_0=P_1=0,\ P_2=1\), and
+\(P_n=\tfrac23(V_n-1/n)\) for \(n\ge1\), by substitution in the
+recurrence. The homogeneous basis at zero discount is \(1,V\).
+Imposing the terminal conditions gives
+\(\EE K=1+V P'/V'-P\), proving \eqref{eq:simple}.
+For \(x=5,\gamma=1\) it gives mean physical time \(16.78900882\).
+
+\newpage
+\section{Numerical crossing times and independent checks}
+\begin{center}
+\includegraphics[width=0.99\linewidth]{figures/passage_and_overshoot.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.} (a) The actual CDF at \(x=5,\gamma=1\)
+for equiprobable gaps \(1/4,7/4\). The dashed curve assigns an independent
+copy of \(K\) to the gaps. Circles use \(150{,}000\) simulated paths with
+pointwise bars of \(1.96\) standard errors. (b) The excess of the mean
+overshoot over one, multiplied by \(x\), for unit-mean gamma gaps of shapes
+\(\kappa=1,2,4\) and \(\gamma=1\). Solid curves use the coefficient series.
+Dashed curves give \eqref{eq:overscaling}.}
+\par\medskip
+For the lattice clock the physical-time generating function uses
+\(c_n=(\zeta e^{-n/4}+\zeta^7 e^{-7n/4})/2\).
+The boundary proof also applies on \(|\zeta|<1\) by absolute contraction.
+Fourier extraction on a circle gives the tick probabilities. Independently,
+we propagated the original first-step equation on each successive time
+tick using Chebyshev interpolation in signal and Gauss quadrature in
+amplitude. The two CDFs differed by at most \(7.1\times10^{-13}\) at
+101 times. The mean is \(7.41474730\), the median is \(5.5\), and
+\(\PP(T\le5)=0.47235256\). Simulation gives \(0.47249333\) with
+standard error \(0.0012890\).
+
+Across periodic, Poisson and two-point clocks, 36 independent
+integral-equation evaluations of transforms and means agreed with the
+series to relative error below \(8\times10^{-14}\). We also simulated
+serial exponential gaps and infinite-mean gaps with \(w(s)=e^{-\sqrt s}\).
+All four clocks used independent streams of \(150{,}000\) paths and exact
+arrival epochs. The accompanying code checks the two analytic decay
+limits, the Kummer solution, the mean and overshoot asymptotics, and the
+small-\(s\) limit for the infinite-mean clock.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{masoliver} J. Masoliver, First-passage times for non-Markovian processes:
+Shot noise, \href{https://doi.org/10.1103/PhysRevA.35.3918}{Phys. Rev. A
+\textbf{35}, 3918 (1987)}.
+\bibitem{perry} D. Perry, W. Stadje and S. Zacks, First-exit times for Poisson shot noise,
+\href{https://doi.org/10.1081/STM-100001398}{Stochastic Models \textbf{17}, 25 (2001)}.
+\bibitem{hongler} M.-O. Hongler and R. Filliger, On jump-diffusive driving noise sources:
+Some explicit results and applications, \href{https://arxiv.org/abs/1606.00809}{arXiv:1606.00809}.
+\bibitem{christensen} S. Christensen, Phase-type distributions and optimal stopping for
+autoregressive processes, \href{https://doi.org/10.1239/jap/1331216832}{J. Appl. Probab.
+\textbf{49}, 22 (2012)}.
+\bibitem{bremont} J. Br\'emont, Beyond Poisson: First-passage asymptotics of renewal shot
+noise, \href{https://doi.org/10.1103/bbh8-n8dt}{Phys. Rev. Lett. \textbf{136}, 107101 (2026)}.
+\bibitem{wang} Y. Wang and J. Zhang, Exact mean first-passage time and a Poisson-smoothing
+crossover in renewal shot noise, \href{https://arxiv.org/abs/2611.18675}{arXiv:2611.18675 (2026)}.
+\bibitem{bgar} P. A. W. Lewis, E. McKenzie and D. K. Hugus, Gamma processes,
+\href{https://doi.org/10.1080/15326348908807096}{Stochastic Models \textbf{5}, 1 (1989)}.
+\bibitem{perpetuity} D. Buraczewski, P. Dyszewski, A. Iksanov and A. Marynych,
+On perpetuities with gamma-like tails,
+\href{https://arxiv.org/abs/1703.02330}{J. Appl. Probab. \textbf{55}, 368 (2018)}.
+\end{thebibliography}}
+\end{document}
