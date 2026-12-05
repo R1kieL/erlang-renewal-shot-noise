@@ -1,0 +1,100 @@
+name: Reproduce paper
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies and validate citation
+        run: |
+          python -m pip install -r requirements.txt 'check-jsonschema==0.40.0'
+          python -m pip check
+          check-jsonschema --schemafile https://raw.githubusercontent.com/citation-file-format/citation-file-format/396f738fb025b1d8acdb02a56ffc923f95dc8999/schema.json CITATION.cff
+
+      - name: Install Tectonic 0.17.0 and PDF comparison tools
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 4 -o tectonic.tar.gz \
+            https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          mkdir texbin
+          tar -xzf tectonic.tar.gz -C texbin tectonic
+          echo "$RUNNER_TEMP/texbin" >> "$GITHUB_PATH"
+          if ! command -v pdftoppm >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+
+      - name: Run the numerical checks and regenerate figures
+        run: |
+          mv output/pdf/erlang_passage.pdf "$RUNNER_TEMP/committed.pdf"
+          rm -- paper/figures/passage_and_overshoot.pdf
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          echo "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH" >> "$GITHUB_ENV"
+          python verify.py --figure
+          test -s paper/figures/passage_and_overshoot.pdf
+
+      - name: Compile the manuscript and check references
+        run: |
+          tectonic --untrusted --keep-logs --outdir output/pdf paper/erlang_passage.tex
+          log=output/pdf/erlang_passage.log
+          test -s "$log"
+          if grep -Ei 'undefined (references|citations)|LaTeX Warning: (Reference|Citation).*undefined' "$log"; then
+            exit 1
+          fi
+
+      - name: Compare the text and rendered pages with the committed paper
+        run: |
+          mkdir -p "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
+          pdftotext -layout "$RUNNER_TEMP/committed.pdf" "$RUNNER_TEMP/expected/paper.txt"
+          pdftotext -layout output/pdf/erlang_passage.pdf "$RUNNER_TEMP/actual/paper.txt"
+          test -s "$RUNNER_TEMP/actual/paper.txt"
+          diff -u "$RUNNER_TEMP/expected/paper.txt" "$RUNNER_TEMP/actual/paper.txt"
+          pdftoppm -r 96 "$RUNNER_TEMP/committed.pdf" "$RUNNER_TEMP/expected/page"
+          pdftoppm -r 96 output/pdf/erlang_passage.pdf "$RUNNER_TEMP/actual/page"
+          diff -qr "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
+
+      - name: Record the build environment
+        run: |
+          mkdir reproduction
+          cp output/pdf/erlang_passage.pdf reproduction/
+          cd reproduction
+          sha256sum erlang_passage.pdf > SHA256SUMS
+          python -m pip freeze > python-packages.txt
+          {
+            git rev-parse HEAD
+            python --version
+            tectonic --version
+            pdftoppm -v 2>&1
+            echo "Runner image: $ImageOS $ImageVersion"
+            echo "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
+          } > build.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: manuscript-${{ github.sha }}
+          path: reproduction/
+          if-no-files-found: error
+          retention-days: 30

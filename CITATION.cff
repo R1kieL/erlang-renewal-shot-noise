@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+title: "Reproduction code for First passage and overshoot of renewal shot noise with two-stage pulses"
+message: >-
+  This reference credits the versioned research code. For the unsigned working
+  manuscript, use the title-first reference in the README.
+authors:
+  - name: R1kieL
+    website: "https://github.com/R1kieL"
+version: "0.1"
+date-released: "2026-12-04"
+commit: "56dd61233b405cae4ef4e81ae845fddeaf3a6125"
+repository-code: "https://github.com/R1kieL/erlang-renewal-shot-noise"
+url: "https://github.com/R1kieL/erlang-renewal-shot-noise/tree/v0.1"
+license: MIT
+keywords:
+  - "renewal shot noise"
+  - "overshoot"
+abstract: >-
+  AI-assisted numerical verification code accompanying the working manuscript.
+  R1kieL maintains the repository. The manuscript and its original figures
+  are available under CC BY 4.0.
