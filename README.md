@@ -49,7 +49,7 @@ The checks compare with the unsimplified physical first-step equation, a direct 
 
 [![Reproduce paper](https://github.com/R1kieL/erlang-renewal-shot-noise/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/erlang-renewal-shot-noise/actions/workflows/reproduce.yml?query=branch%3Amain)
 
-**Manuscript.** *First passage and overshoot of renewal shot noise with two-stage pulses* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/erlang-renewal-shot-noise/blob/v0.1/output/pdf/erlang_passage.pdf)
+**Manuscript.** *First passage and overshoot of renewal shot noise with two-stage pulses* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/erlang-renewal-shot-noise/blob/v0.1/output/pdf/erlang_passage.pdf) · [Manuscript BibTeX](CITATION.bib)
 
 **Code.** GitHub’s **Cite this repository** exports the citation for the v0.1 verification code, credited to R1kieL. [Machine-readable citation](CITATION.cff)
 

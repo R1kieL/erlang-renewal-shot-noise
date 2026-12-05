@@ -16,6 +16,7 @@ jobs:
     env:
       MPLBACKEND: Agg
       OPENBLAS_NUM_THREADS: "1"
+      PYTHONOPTIMIZE: "0"
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,11 +28,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: Install dependencies and validate citation
+      - name: Install dependencies and validate both citations
         run: |
-          python -m pip install -r requirements.txt 'check-jsonschema==0.40.0'
+          python -m pip install -r requirements.txt 'check-jsonschema==0.40.0' 'pybtex==0.26.1'
           python -m pip check
           check-jsonschema --schemafile https://raw.githubusercontent.com/citation-file-format/citation-file-format/396f738fb025b1d8acdb02a56ffc923f95dc8999/schema.json CITATION.cff
+          python -c "from pybtex.database import parse_file; assert len(parse_file('CITATION.bib').entries) == 1"
 
       - name: Install Tectonic 0.17.0 and PDF comparison tools
         run: |
